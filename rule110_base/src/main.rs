@@ -9,11 +9,11 @@ for i in 0..N {
 false
 
 }
-const N:usize = 10;
+const N:usize = 100;
 
 fn main (){
-    let mut jeu_pair= [0;N+1]; //état du jeu après le tour n_iter si n_iter pair
-    let mut jeu_impair= [0;N+1]; //état du jeu après le tour n_iter si n_iter impair
+    let mut jeu_pair= [0;N]; //état du jeu après le tour n_iter si n_iter pair
+    let mut jeu_impair= [0;N]; //état du jeu après le tour n_iter si n_iter impair
     
     //initialisation de la ligne 0
     jeu_pair[ N-1]=1;
@@ -30,7 +30,7 @@ fn main (){
             print!(" ")};
         
         //milieu
-        for ind in 0..(N-1) { 
+        for ind in 1..(N-1) { 
             match (jeu_impair[ind-1],jeu_impair[ind],jeu_impair[ind+1]) {
                 x if search([(1,1,1),(1,0,0),(0,0,0)],x) => {jeu_pair[ind]=0;
                     print!(" ")},
@@ -52,7 +52,7 @@ fn main (){
             print!(" ")};
         
         //milieu
-        for ind in 0..(N-1) { 
+        for ind in 1..(N-1) { 
             match (jeu_pair[ind-1],jeu_pair[ind],jeu_pair[ind+1]) {
                 x if search([(1,1,1),(1,0,0),(0,0,0)],x) => {jeu_impair[ind]=0;
                     print!(" ")},
