@@ -11,56 +11,68 @@ false
 
 }
 
-fn main() {
-    play(10);
-}
+const N:usize =50;
 
-fn play<const N:u64>(const N:u64){
+fn main() {
     let mut data= [255; 3*(N)*( N)];
-    let mut jeu_pair= [0;N+1]; //état du jeu après le tour n_iter si n_iter pair
-    let mut jeu_impair= [0;N+1]; //état du jeu après le tour n_iter si n_iter impair
+    let mut jeu_pair= [0;N]; //état du jeu après le tour n_iter si n_iter pair
+    let mut jeu_impair= [0;N]; //état du jeu après le tour n_iter si n_iter impair
     
     //initialisation de la première ligne
     jeu_pair[ N-1]=1;
     for k in 0..3 {data[3*( N-1)+k]=255};
     
     //boucle
-    for n_iter in 1.. N { 
+    for n_iter in 1..N { 
     if n_iter%2==0 {
-        //on traite le bord
+        //bord gauche
         if jeu_impair[1]==1{
             jeu_pair[0]=1}
         else {jeu_pair[0]=0};
-        
         for k in 0..3 {data[n_iter*3* N+k]=255*jeu_pair[0]};
         
-        for ind in 0.. N { 
+        //milieu
+        for ind in 1..(N-1) { 
             match (jeu_impair[ind-1],jeu_impair[ind],jeu_impair[ind+1]) {
                 x if search([(1,1,1),(1,0,0),(0,0,0)],x) => jeu_pair[ind]=0,
                 _ => jeu_pair[ind]=1,
             };
+            
             for k in 0..3 {data[n_iter*3* N+3*ind+k]=255*jeu_pair[ind]};
         };
 
+        //bord droit
+        if (jeu_impair[0]==1)|(jeu_impair[1]==1){jeu_pair[N-1]=0}
+        else {jeu_pair[N-1]=1};
+        for k in 0..3 {data[n_iter*3* N+3*(N-1)+k]=255*jeu_pair[N-1]};
+
+
     }
-    else{ //on traite le bord
+    else{ 
+        //bord gauche
         if jeu_pair[1]==1{
             jeu_impair[0]=1}
         else {jeu_impair[0]=0};
+        for k in 0..3 {data[n_iter*3* N+k]=255*jeu_impair[0]};
         
-        for k in 0..3 {data[n_iter*3*N+k]=255*jeu_impair[0]};
-        
-        for ind in 0..N { 
+        //milieu
+        for ind in 1..(N-1) { 
             match (jeu_pair[ind-1],jeu_pair[ind],jeu_pair[ind+1]) {
                 x if search([(1,1,1),(1,0,0),(0,0,0)],x) => jeu_impair[ind]=0,
                 _ => jeu_impair[ind]=1,
             };
-            for k in 0..3 {data[n_iter*3*N+3*ind+k]=255*jeu_impair[ind]}
+            
+            for k in 0..3 {data[n_iter*3* N+3*ind+k]=255*(jeu_impair[ind])};
         };
 
-    };
+        //bord droit
+        if (jeu_pair[0]==1)|(jeu_pair[1]==1){jeu_impair[N-1]=0}
+        else {jeu_impair[N-1]=1};
+        for k in 0..3 {data[n_iter*3* N+3*(N-1)+k]=255*jeu_impair[N-1]};
 
     };
+};
+    
 use std::path::Path;
 use std::fs::File;
 use std::io::BufWriter;
